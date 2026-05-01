@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-darker: #121217;
+  --color-dark: #17171d;
+  --color-darkless: #252429;
+  --color-black: #1f2d3d;
+  --color-steel: #273444;
+  --color-slate: #3c4858;
+  --color-muted: #8492a6;
+  --color-smoke: #e0e6ed;
+  --color-snow: #f9fafc;
+  --color-white: #ffffff;
+
+  --color-red: #ec3750;
+  --color-orange: #ff8c37;
+  --color-yellow: #f1c40f;
+  --color-green: #33d6a6;
+  --color-cyan: #5bc0de;
+  --color-blue: #338eda;
+  --color-purple: #a633d6;
+
+  --color-twitter: #1da1f2;
+  --color-facebook: #3b5998;
+  --color-instagram: #e1306c;
+
+  --color-text: #1f2d3d;
+  --color-background: #ffffff;
+  --color-elevated: #ffffff;
+  --color-sheet: #f9fafc;
+  --color-sunken: #e0e6ed;
+  --color-border: #e0e6ed;
+  --color-placeholder: #8492a6;
+  --color-secondary: #3c4858;
+  --color-primary: #ec3750;
+  --color-accent: #338eda;
+
+  --color-dark-text: #ffffff;
+  --color-dark-background: #17171d;
+  --color-dark-elevated: #252429;
+  --color-dark-sheet: #252429;
+  --color-dark-sunken: #121217;
+  --color-dark-border: #252429;
+  --color-dark-placeholder: #3c4858;
+  --color-dark-secondary: #8492a6;
+  --color-dark-muted: #8492a6;
+  --color-dark-accent: #5bc0de;
+}
+
+body {
+    @apply bg-dark text-dark-text;
+    font-family: "BigBlue TerminalPlus";
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 60s linear infinite;
+}
+
+a {
+  @apply underline;
+}
+
+@font-face {
+    font-family: 'BigBlue TerminalPlus';
+    src: url('fonts/BigBlue_TerminalPlus.woff2') format('woff2'),
+        url('fonts/BigBlue_TerminalPlus.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}

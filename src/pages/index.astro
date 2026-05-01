@@ -1,0 +1,190 @@
+---
+import "../layouts/RootLayout.astro";
+import { Image } from "astro:assets";
+import WeNeedYou from "../img/unclesam.png";
+import RootLayout from "../layouts/RootLayout.astro";
+import { Icon } from "astro-icon/components";
+import JustZvan from "../img/justzvan.png";
+
+const members = [
+  {
+    name: "Gizzy",
+    pfp: "https://ca.slack-edge.com/T0266FRGM-U08D3AY7BG8-5f90ffe18c40-512",
+    link: "https://gizzy.gay",
+  },
+  {
+    name: "Nova",
+    pfp: "https://ca.slack-edge.com/T0266FRGM-U08RJ1PEM7X-85e6e71dca7e-512",
+    link: "https://novatea.dev/",
+  },
+  {
+    name: "Addy",
+    pfp: "https://ca.slack-edge.com/T0266FRGM-U08R4SW3FU7-149014a314c9-512",
+    link: "https://addy10s.xyz/",
+  },
+  {
+    name: "Popbytes",
+    pfp: "https://ca.slack-edge.com/T0266FRGM-U08QPA3G9AA-ce2c9a3adc45-512",
+    link: "https://hackclub.enterprise.slack.com/team/U08QPA3G9AA",
+  },
+  {
+    name: "Frog",
+    pfp: "https://ca.slack-edge.com/T0266FRGM-U08NXJL86KT-325f8f9f4f9b-512",
+    link: "https://hackclub.enterprise.slack.com/team/U08NXJL86KT",
+  },
+  {
+    name: "JustZvan",
+    pfp: JustZvan.src,
+    link: "https://justzvan.xyz",
+  },
+];
+---
+
+<RootLayout>
+  <div class="snap-y snap-mandatory h-screen overflow-y-scroll">
+    <!-- Hero -->
+    <div
+      class="snap-start h-screen w-screen flex items-center justify-center relative flex-col"
+    >
+      <div class="text-center absolute -translate-y-24 translate-x-49">
+        <div class="relative w-30 aspect-square">
+          <svg viewBox="0 0 200 200" class="absolute inset-0">
+            <defs>
+              <path
+                id="circlePath"
+                d="M 100, 100
+                   m -70, 0
+                   a 70,70 0 1,1 140,0
+                   a 70,70 0 1,1 -140,0"
+              ></path>
+            </defs>
+            <text
+              fill="#ec3750"
+              font-size="16"
+              font-weight="bold"
+              textLength="430"
+              lengthAdjust="spacing"
+            >
+              <textPath
+                href="#circlePath"
+                startOffset="50%"
+                text-anchor="middle"
+              >
+                THE ANTI VIBE CODING AND PHP PARTY
+              </textPath>
+            </text>
+            <div class="absolute inset-0 rounded-full border-4 border-red">
+            </div>
+          </svg>
+        </div>
+      </div>
+      <h1 class="text-8xl text-center">AVCAP</h1>
+      <p class="text-center text-xs">pushing for a better hack club</p>
+
+      <Icon
+        name="ic:baseline-keyboard-arrow-down"
+        class="absolute bottom-5 animate-bounce"
+        size={30}
+      />
+    </div>
+
+    <!-- Mission + Marquee -->
+    <div class="snap-start h-screen w-screen flex flex-col">
+      <div class="flex-1 flex p-16 justify-between">
+        <h1 class="text-5xl max-w-100">
+          On a mission for a better <span class="text-red">Hack Club</span>
+        </h1>
+
+        <div class="text-lg max-w-1/2 flex flex-col gap-4">
+          <p>
+            AVCAP is a Hack Club Parliament party that aims to restrict vibe
+            coding, the use of PHP and put hard working Hack Clubers first.
+          </p>
+          <p>
+            AVCAP believes in free essential services for the common folk. This
+            includes education, health care and Hack Club workshops.
+          </p>
+          <p>
+            AVCAP believes in free speech, even when it's criticizing the state.
+            We will take feedback and improve.
+          </p>
+        </div>
+      </div>
+      <div class="overflow-hidden w-full h-50">
+        <div class="flex w-max animate-marquee">
+          {
+            [
+              ...members,
+              ...members,
+              ...members,
+              ...members,
+              ...members,
+              ...members,
+              ...members,
+              ...members, // oh no
+            ].map((member) => (
+              <div class="w-50 h-50 shrink-0 relative">
+                <a href={member.link} target="_blank">
+                  <img
+                    src={member.pfp}
+                    alt={member.name}
+                    loading="eager"
+                    width={200}
+                    height={200}
+                    class="w-full h-full object-cover block"
+                  />
+                  <div class="absolute inset-0 flex items-end justify-center pb-3 opacity-0 hover:opacity-100 bg-linear-to-t from-darker to-transparent transition-opacity">
+                    <span class="text-white font-bold text-sm">
+                      {member.name}
+                    </span>
+                  </div>
+                </a>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- We Need You -->
+    <div class="snap-start h-screen w-screen flex p-16">
+      <Image src={WeNeedYou} alt="AVCAP needs you!" class="w-fit scale-75" />
+      <div class="flex-col flex text-lg">
+        <h1 class="text-7xl">Hack Club Needs You!</h1>
+        <div class="flex flex-col gap-4">
+          <p>What are you waiting for?</p>
+          <p>
+            Vote for AVCAP in the upcoming <a
+              href="https://parliament.hcgov.uk/"
+              >Hack Club Parliament elections</a
+            > for a better future.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="w-screen snap-start flex flex-col justify-center gap-4 p-12 bg-darker text-xs text-muted"
+    >
+      <div class="w-full flex flex-col align-bottom justify-end">
+        <p class="font-bold text-left">Links</p>
+
+        <a href="https://parliament.hcgov.uk">Parliament</a>
+        <a href="https://gov.avcap.xyz">Bills</a>
+      </div>
+
+      <p>
+        The Parliament of Hack Club (Hack Club Parliament) and other associated
+        communities and entities are not associated with the Hack Club
+        non-profit organization. This is an unofficial community group and only
+        exists for the purpose of entertainment.
+      </p>
+      <p>
+        no vibe coders have been harmed in the making of this site probably idk
+      </p>
+      <p>
+        Site made by <a href="https://justzvan.xyz">JustZvan</a>
+      </p>
+    </div>
+  </div>
+</RootLayout>
